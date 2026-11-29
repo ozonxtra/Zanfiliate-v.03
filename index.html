@@ -10,9 +10,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zanfiiliate">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#f3f2f8;--card:#fff;--tx:#17151f;--mu:#6a6678;--ac:#5b4bdb;--on:#fff;--soft:#ebe8fb;--bd:#e2dff0;--in:#f7f6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -6813,7 +6815,7 @@ function sm(){var d=D();['sh','sb','lh','lb'].forEach(function(k){if(!d[k]||type
 function delMark(k,id){var d=sm();if(SY.mem&&(k=='l'||SY.mem.role=='owner'))d.del[k].push(id)}
 function api(path,o){o=o||{};var h={};if(o.body!==undefined&&!(o.body instanceof Blob)){h['content-type']='application/json'}
 return fetch(path,{method:o.method||(o.body!==undefined?'POST':'GET'),credentials:'same-origin',headers:h,body:o.body===undefined?undefined:(o.body instanceof Blob?o.body:JSON.stringify(o.body))}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}})},function(){return {ok:false,status:0,j:{error:'Tidak ada koneksi internet.'}}})}
-function teamStatus(){if(!HTTP)return Promise.resolve();return api('/api/fg/auth').then(function(r){if(!r.ok){SY.st=1;SY.err=(r.j&&r.j.error)||'';SY.nb=r.status==404;return}SY.nb=0;SY.st=1;SY.user=r.j.user;SY.mem=r.j.member;SY.oe=r.j.ownerExists;SY.oc=r.j.ownerConfigured;if(SY.mem){var d=sm();if(d.su!==SY.mem.userId){d.since=0;d.sh={};d.sb={};d.lh={};d.lb={};d.su=SY.mem.userId;flS()}loadTeam()}})}
+function teamStatus(){if(!HTTP)return Promise.resolve();return api('/api/fg/auth').then(function(r){if(!r.ok){SY.st=1;SY.err=(r.j&&r.j.error)||'';return}SY.st=1;SY.user=r.j.user;SY.mem=r.j.member;SY.oe=r.j.ownerExists;SY.oc=r.j.ownerConfigured;if(SY.mem){var d=sm();if(d.su!==SY.mem.userId){d.since=0;d.sh={};d.sb={};d.lh={};d.lb={};d.su=SY.mem.userId;flS()}loadTeam()}})}
 function loadTeam(){if(!SY.mem)return Promise.resolve();return api('/api/fg/team').then(function(r){if(r.ok){SY.team=r.j.members||[];SY.inv=r.j.invites||[]}})}
 function memName(id){var m=(SY.team||[]).filter(function(x){return x.userId==id})[0];return m?(m.name||m.email||'Mitra'):''}
 function myTasks(){var d=D();if(!SY.mem)return [];return d.pj.filter(function(p){return p.asg&&p.asg==SY.mem.userId})}
@@ -6851,9 +6853,8 @@ function tabsList(){var d=D(),r=SY.mem&&SY.mem.role,t=[];if(r=='mitra')t.push(['
 
 /* --- tab Tim --- */
 var CTO=function(){return Object.keys(CT).map(function(k){return '<option value="'+k+'">'+E(CT[k].n)+'</option>'}).join('')};
-function vTim(){if(!HTTP)return '<div class="zfc"><h3>Tim & sinkronisasi</h3><div class="zfwarn">Kamu membuka file HTML hasil unduhan. Login tim dan sinkronisasi tidak tersedia di file ini. Data di file ini tetap tersimpan di browser ini.</div></div>';
+function vTim(){if(!HTTP)return '<div class="zfc"><h3>Tim & sinkronisasi</h3><div class="zfwarn">Kamu membuka file HTML hasil unduhan. Login tim dan sinkronisasi hanya berjalan di situs: <b>https://ui-improvement-0dc5e6.netlify.app</b>. Data di file ini tetap tersimpan di browser ini.</div></div>';
 if(!SY.st)return '<div class="zfc"><p class="hint">Memuat status akun...</p></div>';
-if(SY.nb)return '<div class="zfc"><h3>Tim & sinkronisasi</h3><div class="zfwarn">Server tim tidak tersedia di hosting ini, jadi login dan sinkronisasi belum aktif. Semua data tetap tersimpan di browser HP ini. Pakai fitur cadangan/ekspor untuk memindahkan data.</div></div>';
 var h='';
 if(!SY.user){var up=SY.auth=='up';h+='<div class="zfc"><h3>'+(up?'Daftar akun tim':'Masuk ke tim FOLGRA')+'</h3><p class="hint">Dengan akun tim, proyek, video, hasil cek bahasa, dan angka view/follower tersimpan di database bersama. Owner dan semua mitra di negara mana pun melihat data yang sama.</p>'+
 '<div class="zfchips"><button data-zfau="in" class="'+(up?'':'on')+'">Masuk</button><button data-zfau="up" class="'+(up?'on':'')+'">Daftar</button></div>'+
@@ -6983,6 +6984,132 @@ function inject(){var ft=document.getElementById('zxfoot');if(ft&&ft.textContent
 var s=document.querySelector('#zxsh .box');if(s&&!s.querySelector('[data-zfgo]')){var c=document.createElement('button');c.className='zxq';c.setAttribute('data-zfgo','1');c.innerHTML='<i>'+ICF+'</i>FOLGRA battle';var h3=s.querySelector('h3');s.insertBefore(c,h3?h3.nextSibling:s.firstChild)}}
 inject();var hm=document.getElementById('zxh');if(hm&&window.MutationObserver){new MutationObserver(function(){inject()}).observe(hm,{childList:true})}
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-zfgo]');if(!b)return;e.preventDefault();e.stopPropagation();try{var sh=document.getElementById('zxsh');if(sh)sh.classList.remove('on')}catch(x){}open()},true);
+function kidSafe(t,p){
+if(typeof t!=='string'||!p||(p.ni!='kartun'&&p.ni!='game'&&p.ni!='anime')||t.indexOf('STYLE LOCK')>=0)return t;
+var R=[
+[/\bKO\b/g,'WIN'],
+[/\bfalls to one knee\b/gi,'kneels down playfully'],
+[/\bfalls?\b/gi,'sits down playfully'],
+[/\bslash(es|ed|ing)?\b/gi,'playful swish'],
+[/\bstab(s|bed|bing)?\b/gi,'tap'],
+[/\bkill(s|ed|ing)?\b/gi,'outplay'],
+[/\bmurder(s|ed)?\b/gi,'outplay'],
+[/\bslay(s|ed)?\b/gi,'outplay'],
+[/\bbleed(s|ing)?\b/gi,'sparkle'],
+[/\bblades?\b/gi,'wands'],
+[/\bkatana\b/gi,'toy wand'],
+[/throws a powerful punch or energy blast toward the camera/gi,'lights up a dazzling sparkle burst toward the camera'],
+[/bright glowing impact/gi,'bright glowing sparkle burst'],
+[/on impact/gi,'on the sparkle burst'],
+[/dust and sparks/gi,'sparkles and confetti'],
+[/sparks and dust/gi,'sparkles and confetti'],
+[/bright blast/gi,'bright glow wave'],
+[/dark-fantasy/gi,'bright-fantasy'],
+[/\bexplosive\b/gi,'sparkly'],
+[/knocked out of/gi,'bows out of'],
+[/\bknocked out\b/gi,'bows out'],
+[/\bunconscious\b/gi,'resting calmly'],
+[/remain down/gi,'stay sitting playfully'],
+[/\bcollapses?\b/gi,'sits down playfully'],
+[/\bfinal blow\b/gi,'final playful tap'],
+[/\bblows?\b/gi,'taps'],
+[/sparkles and sparkles/gi,'sparkles'],
+[/\bfall\b/gi,'sit down playfully'],
+[/no blood[^.\n]*/gi,''],
+[/without any blood/gi,'with bright sparkle effects'],
+[/\bno gore\b[^.\n]*/gi,''],
+[/CHILD-FRIENDLY GAME ACTION ONLY:/gi,'FAMILY-FRIENDLY PLAYFUL CARTOON ACTION ONLY:'],
+[/SAFETY\s*\/\s*CLEAN FRAME:\s*child-friendly stylized action;/gi,'FAMILY-FRIENDLY CLEAN FRAME: playful stylized action;'],
+[/CHILD-FRIENDLY ACTION:\s*stylized fictional combat only;/gi,'FAMILY-FRIENDLY ACTION: playful stylized cartoon contest only;'],
+[/CHILD-FRIENDLY ACTION:/gi,'FAMILY-FRIENDLY ACTION:'],
+[/The loser is clearly defeated and stays down, but show no graphic harm\./gi,'The losing character sits down playfully, smiles and gives a friendly cheer.'],
+[/show no graphic harm/gi,'keep it playful'],
+[/battle sound effects only \(impacts, energy whoosh\)/gi,'playful sound effects only (soft whooshes, light bounce sounds)'],
+[/battle sound effects/gi,'playful sound effects'],
+[/epic cinematic battle/gi,'cheerful cartoon showdown'],
+[/multi-shot battle/gi,'multi-shot cartoon showdown'],
+[/battle storyboard/gi,'showdown storyboard'],
+[/battle concept/gi,'showdown concept'],
+[/losing a fight/gi,'losing a friendly contest'],
+[/final energy clash/gi,'final sparkle face-off'],
+[/powerful attack/gi,'playful power move'],
+[/final attack/gi,'final playful move'],
+[/combo hit/gi,'playful combo'],
+[/energy blast/gi,'sparkle burst'],
+[/energy clash/gi,'sparkle face-off'],
+[/energy flashes/gi,'sparkle flashes'],
+[/energy waves/gi,'light waves'],
+[/energy whoosh/gi,'soft whoosh'],
+[/\bshockwaves?\b/gi,'light waves'],
+[/dark fantasy/gi,'bright fantasy'],
+[/ruined battlefield/gi,'colorful playground arena'],
+[/\bruined\b/gi,'colorful'],
+[/boss monster/gi,'friendly giant guardian'],
+[/\bdark ?boss\b/gi,'rival champion'],
+[/\bdark epic\b/gi,'bright heroic'],
+[/\bdark mood\b/gi,'bold heroic mood'],
+[/gets hit by/gi,'gets gently bumped by'],
+[/\bknocked back\b/gi,'bounces back playfully'],
+[/\bfalls back down\b/gi,'sits back down playfully'],
+[/\bfalls down\b/gi,'sits down playfully'],
+[/\bpleading for help\b/gi,'asking friends for cheers'],
+[/\basking for help\b/gi,'asking friends for cheers'],
+[/\bcrying\b/gi,'teary-eyed'],
+[/\bthrown\b/gi,'tumbled'],
+[/\bthrows\b/gi,'tosses'],
+[/\bthrow\b/gi,'toss'],
+[/\battack(s|ed|ing)?\b/gi,'move'],
+[/\bpunch(es|ed|ing)?\b/gi,'tap'],
+[/\bfists?\b/gi,'hands'],
+[/\bfight(s|ing)?\b/gi,'contest'],
+[/\bfighters?\b/gi,'competitors'],
+[/\bbattles?\b/gi,'showdown'],
+[/\bcombat\b/gi,'friendly competition'],
+[/\bduel(s)?\b/gi,'face-off'],
+[/\bclash(es|ed)?\b/gi,'face-off'],
+[/\bstrikes?\b/gi,'taps'],
+[/\bhit(s)?\b/gi,'tap'],
+[/\bdestroyed\b/gi,'colorful'],
+[/\bdestroy(s|ed)?\b/gi,'transform'],
+[/\bdefeated\b/gi,'outplayed'],
+[/\bdefeat(s)?\b/gi,'outplay'],
+[/\bdebris\b/gi,'confetti'],
+[/\bdusty\b/gi,'sparkly'],
+[/\bdust\b/gi,'sparkles'],
+[/\bash\b/gi,'confetti'],
+[/\bsparks\b/gi,'sparkles'],
+[/\bspark\b/gi,'sparkle'],
+[/\bimpact flash\b/gi,'sparkle flash'],
+[/\bimpacts?\b/gi,'bounces'],
+[/\bexplosions?\b/gi,'sparkle bursts'],
+[/\bexplod(e|es|ing|ed)\b/gi,'burst'],
+[/\bbroken buildings\b/gi,'colorful cartoon buildings'],
+[/\bmonsters?\b/gi,'creatures'],
+[/\bwarriors?\b/gi,'heroes'],
+[/\bvillains?\b/gi,'rivals'],
+[/\bboss\b/gi,'champion'],
+[/\bweapons?\b/gi,'gadgets'],
+[/\bguns?\b/gi,'gadgets'],
+[/\bswords?\b/gi,'wands'],
+[/\bslam(s|med)?\b/gi,'bump'],
+[/\bsmash(es|ed)?\b/gi,'bump'],
+[/\btorn\b/gi,'a bit messy'],
+[/\binjur(y|ies|ed)\b/gi,'scuff'],
+[/\bwounds?\b/gi,'scuffs'],
+[/\bblood\b/gi,'sparkle'],
+[/\bgore\b/gi,''],
+[/\bfierce\b/gi,'determined'],
+[/\bscream(s|ing|ed)?\b/gi,'shout'],
+[/\brage\b/gi,'determination'],
+[/\bfury\b/gi,'excitement'],
+[/\bsmoke\b/gi,'mist']
+];
+R.forEach(function(r){t=t.replace(r[0],r[1])});
+t=t.replace(/[ \t]{2,}/g,' ');
+return t+(p.ni=='anime'?'\nSTYLE LOCK: keep the anime cel-shaded art style of the reference; playful, bright and cheerful; sparkles and speed-line energy only, nothing graphic.':'\nKIDS STYLE LOCK: family-friendly 3D cartoon movie style, playful, bright and cheerful; sparkles, confetti and bouncy light effects only.');
+}
+function kidWrap(o){return function(){var a=[].slice.call(arguments),r=o.apply(this,a);return typeof r==='string'?kidSafe(r,a[0]):r}}
+vidPrompt=kidWrap(vidPrompt);vidW=kidWrap(vidW);cinPrompt=kidWrap(cinPrompt);imgW=kidWrap(imgW);imgPrompt=kidWrap(imgPrompt);storyboardPrompt=kidWrap(storyboardPrompt);
 })();
 </script>
 
@@ -10387,6 +10514,8 @@ var tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=requestAnim
 })();
 </script>
 <script>(function(){try{if(window.vsBridge){vsBridge.init();var on=document.querySelector('.nav button[aria-selected="true"]');vsBridge.ctx(!!(on&&on.dataset.go==='l'))}var og=window.go;if(typeof og==='function'){window.go=function(n){var r=og.apply(this,arguments);try{if(typeof n==='string'&&window.vsBridge)vsBridge.ctx(n==='l')}catch(e){}return r}}}catch(e){}})();</script>
-<script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+</script>
 </body>
 </html>
