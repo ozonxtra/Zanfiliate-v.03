@@ -8280,7 +8280,7 @@ cl.forEach(function(c,i){var k=(f.keep||[])[i]||c.L,kf=kfShow(v,c).filter(functi
 var total=Math.round(off*100)/100,a=attach(v,kfl.map(function(s){return 'keyframe '+kfName(v,s)+' (shot '+s.id+')'})),base=a.n-kfl.length,im={};
 kfl.forEach(function(s,i){im[s.id]=base+i+1});
 var parts=segs.map(function(sg){return 'clip '+sg.c.k+' from '+fnN(sg.off)+' to '+fnN(sg.off+sg.k)+' seconds'+(noLeg(v,sg.c.k)?' (no legs)':'')}).join(', ');
-var tl=[];segs.forEach(function(sg){sg.c.sh.forEach(function(s){if(s.r=='rev'||s.t0>=sg.k)return;var t0=sg.off+s.t0,t1=sg.off+Math.min(s.t1,sg.k);tl.push('from '+fnN(t0)+' to '+fnN(t1)+' seconds, '+(s.camT||CAM[s.cam][0])+'. '+String(act(v,s)).replace(/\.\s*$/,'')+'.'+(im[s.id]?' Use Image '+im[s.id]+' as the keyframe for this moment.':''))})});
+var tl=[];segs.forEach(function(sg){sg.c.sh.forEach(function(s){if(s.r=='rev'||s.t0>=sg.k)return;var t0=sg.off+s.t0,t1=sg.off+Math.min(s.t1,sg.k);var cmT=(s.camT||CAM[s.cam][0]);tl.push('from '+fnN(t0)+' to '+fnN(t1)+' seconds, '+(im[s.id]?'storyboard frame Image '+im[s.id]+', camera: '+cmT+'.':cmT+'. '+String(act(v,s)).replace(/\.\s*$/,'')+'.'))})});
 var L=[];
 L.push(fnN(total)+'-second video in ONE CONTINUOUS TAKE (a single generation, no cuts), vertical 9:16. The video is built from '+segs.length+' parts in order: '+parts+'. '+(f.look?f.look:'Realistic smartphone video look, low camera locked off with no shake, sharp focus, warm color grade, clean and natural')+'. '+(f.faceTxt||'Faceless video: no face; legs from the knee down and the shoes are visible; only the hands and forearms may enter the frame.'));
 L.push('REFERENCE IMAGES (attach in this exact order):\n'+a.t);
@@ -8288,7 +8288,7 @@ L.push(handLock(v));L.push(setLock(v));L.push(prodLock(v));
 var lr=legRef(v);if(lr)L.push(lr);
 var nls=segs.filter(function(sg){return noLeg(v,sg.c.k)});
 if(nls.length)L.push('NO LEGS FROM '+fnN(nls[0].off)+' TO '+fnN(nls[nls.length-1].off+nls[nls.length-1].k)+' SECONDS (overrides the LEGS AND SKIN, FEET and leg reference lines above; Image 1 is not used for that part): no legs, no feet, no person and no body in that part. Only the shoes on the floor and the empty set are in frame. A hand may appear only to place a shoe, and it leaves the frame before the shoes settle.');
-L.push('TIMELINE (one take, in order): '+tl.join(' Then, ')+'. Stop on the final frame at '+fnN(total)+' seconds.');
+L.push('TIMELINE (one take, in order): '+(kfl.length?'Generate a style video according to this storyboard. The attached storyboard frames set the framing, light, shoes and legs of each moment; follow them in order and move smoothly from one frame to the next. ':'')+tl.join(' Then, ')+'. Stop on the final frame at '+fnN(total)+' seconds.');
 L.push('AUDIO: No voice, no speech and no music at all. Only a quiet room ambience. Music is added later in editing.');
 L.push('CONSISTENCY: The same hands, the same nails and the same sleeve in the whole video. The product stays identical to Image 2 and keeps its position from one part to the next. Keep the same camera direction throughout.');
 L.push('RULES: No face, no third hand, no on-screen text, no subtitles, no watermark, no background music.'+(f.rules?' '+f.rules:''));
