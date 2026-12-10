@@ -3013,7 +3013,7 @@ if(window.__zx)return;window.__zx=1;
 var q=function(s){return document.querySelector(s)};
 var IC={up:'M12 16V4M7 9l5-5 5 5M4 20h16',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',play:'M5 3l14 9-14 9z',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',chev:'M9 18l6-6-6-6',home:'M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z',box:'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',plus:'M12 5v14M5 12h14',cam:'M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',swap:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',back:'M15 18l-6-6 6-6',zap:'M13 2L3 14h8l-1 8 10-12h-8z',shirt:'M8 3L3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z',trend:'M3 17l6-6 4 4 8-8M15 7h6v6',store:'M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8',film:'M4 4h16v16H4zM4 9h16M4 15h16M9 4v16M15 4v16'};
 function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'}
-var TT={z:'Zanfiiliate',g:'Galeri produk',gb:'Galeri produk','1':'Produk baru','2':'Outfit',m:'Studio',l:'Viral Swap',x:'Belifix',s:'Zania',b:'Branding',f:'Mitra'};
+var TT={z:'Zanfiiliate',g:'Galeri produk',gb:'Galeri produk','1':'Produk baru','2':'Outfit',m:'Studio',l:'Viral Swap',x:'Belifix',s:'Zania',b:'Branding',f:'Mitra',k:'Akun'};
 var NAVMAP={z:'z',g:'g',gb:'g','1':'g','2':'g',m:'m',l:'l'};
 var MAIN={z:1,g:1,m:1,l:1};
 function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -3046,7 +3046,7 @@ var mainEl=q('main');mainEl.insertBefore(home,mainEl.firstChild);
 function ring(p,warn){var r=46,C=2*Math.PI*r,a=-Math.PI/2+2*Math.PI*p,x=56+r*Math.cos(a),y=56+r*Math.sin(a),c1=warn?'#f58566':'#a88bff',c2=warn?'#f2694a':'#6b3de8';
 return '<svg viewBox="0 0 112 112" aria-hidden="true"><defs><linearGradient id="zxgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><circle cx="56" cy="56" r="46" fill="none" style="stroke:var(--soft)" stroke-width="12"/>'+(p>0?'<circle cx="56" cy="56" r="46" fill="none" stroke="url(#zxgr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 56 56)"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="#fff" stroke="'+c2+'" stroke-width="3"/>':'')+'</svg>'}
 function ago(t){var m=(Date.now()-t)/6e4;if(m<1)return 'baru saja';if(m<60)return Math.floor(m)+' menit lalu';if(m<1440)return Math.floor(m/60)+' jam lalu';return Math.floor(m/1440)+' hari lalu'}
-var TOOLS=[['x','zap','Belifix','Video 10, 20, 28 dtk','c1'],['b','user','Branding','Paket karakter + shot','c2'],['l','swap','Viral Swap','Pola dari video viral','c3'],['s','film','Zania','Foto produk + karakter','c4'],['m','cam','Studio','Karakter, ruangan, outfit','c5'],['f','users','Mitra','Akun, status, negara','c6']];
+var TOOLS=[['x','zap','Belifix','Video 10, 20, 28 dtk','c1'],['b','user','Branding','Paket karakter + shot','c2'],['l','swap','Viral Swap','Pola dari video viral','c3'],['s','film','Zania','Foto produk + karakter','c4'],['m','cam','Studio','Karakter, ruangan, outfit','c5'],['f','users','Mitra','Akun, status, negara','c6'],['k','shield','Akun','Slot harian, tahap, tugas mitra','c6']];
 var ZXIMP='';
 function zxBkFile(){var f=q('#zxbkf');if(!f){f=document.createElement('input');f.type='file';f.id='zxbkf';f.accept='.json,application/json';f.style.display='none';document.body.appendChild(f);
 f.addEventListener('change',function(){var x=f.files&&f.files[0];f.value='';if(!x)return;var r=new FileReader();r.onload=function(){zxBkCheck(String(r.result||''))};r.onerror=function(){ZXIMP='';drawHome();pbxMsg('File tidak bisa dibaca.')};r.readAsText(x)})}return f}
@@ -10631,3 +10631,81 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.add
 </script>
 </body>
 </html>
+<style id="zk-css">
+.zk-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.zk-s div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center}.zk-s b{display:block;font-size:22px}.zk-s b small{font-size:12px;color:var(--mu)}.zk-s span{font-size:12px;color:var(--mu)}
+.zk-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}.zk-r:first-of-type{border-top:0}.zk-r>div{flex:1;min-width:0}.zk-r small{display:block;color:var(--mu)}
+.zk-b{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--ac);font-weight:600;white-space:nowrap}
+.zk-al{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-weight:600}.zk-al.r{border-left:4px solid #d94848}.zk-al.y{border-left:4px solid #e0a020}.zk-al.g{border-left:4px solid #0e8a6e}.zk-al span{display:block;font-size:12px;color:var(--mu);font-weight:400}
+.zk-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.zk-f label{font-size:12px;color:var(--mu)}.zk-f .w{grid-column:1/-1}
+.zk-h{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:transparent;color:var(--tx);padding:10px 0;border:0;border-top:1px solid var(--bd);border-radius:0}.zk-h>span:first-child{flex:1;min-width:0}.zk-h small{display:block;color:var(--mu);font-weight:400}
+</style>
+<script id="zx-akun">
+/* ZANFIILIATE v197 · menu Akun: tahap, slot harian, tugas mitra, hasil, pemenang.
+   Data memakai akun di Mitra (pb_fl.mt[].acc) + field baru sg, lp, sy, hl; pengaturan di pb_fl.ak. Ikut cadangan "Data mitra". */
+(function(){
+if(window.__zak)return;window.__zak=1;
+var q=function(s,r){return (r||document).querySelector(s)};
+function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function T(m,k){try{window.zxToast&&zxToast(m,k)}catch(e){}}
+var SG={d:'Dibuat',v:'Verifikasi',p:'Pemanasan',g:'Grinding',a:'Afiliasi aktif',j:'Jualan',x:'Terbatas'},W={p:2,g:3,a:3,j:4},DAY=864e5,V={o:''};
+function D(){var d=flD();if(!Array.isArray(d.mt))d.mt=[];if(!d.ak||typeof d.ak!='object')d.ak={};var k=d.ak;if(!(k.tk>0))k.tk=5;if(!(k.ta>0))k.ta=10;if(!k.dn||typeof k.dn!='object')k.dn={};return d}
+function today(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function save(){try{flS()}catch(e){}}
+function reset(){var k=D().ak,t=today();if(k.dy!=t){k.dy=t;k.dn={}}return k}
+function all(){var o=[];D().mt.forEach(function(m){(m.acc||[]).forEach(function(a){if(!a.id)a.id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.push({a:a,m:m})})});return o}
+function find(id){return all().filter(function(x){return x.a.id==id})[0]}
+function sg(a){return a.sg||(a.st=='n'?'x':'p')}
+function on(a){return a.st!='n'&&W[sg(a)]>0}
+function ds(a){return a.lp?Math.floor((Date.now()-a.lp)/DAY):99}
+function hd(a){return String(a.u||'').trim().replace(/^@+/,'')}
+function avg(a){var h=(a.hl||[]).filter(function(x){return +x.v>0});return h.length?h.reduce(function(s,x){return s+ +x.v},0)/h.length:0}
+function sc(a){return (W[sg(a)]||0)*10+Math.min(ds(a),10)*6+Math.min(8,Math.round(avg(a)/2000))}
+function fm(n){n=+n||0;return n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' jt':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1).replace('.',',')+' rb':String(n)}
+function ago(a){var d=ds(a);return d>=99?'belum pernah posting':d==0?'posting hari ini':d+' hari lalu'}
+function slots(){var k=reset(),L=all().filter(function(x){return on(x.a)}),dn=L.filter(function(x){return k.dn[x.a.id]}),rs=L.filter(function(x){return !k.dn[x.a.id]}).sort(function(x,y){return sc(y.a)-sc(x.a)});return {dn:dn,pk:rs.slice(0,Math.max(0,k.tk-dn.length))}}
+function alerts(){var o=[],k=reset(),L=all();
+L.forEach(function(x){var a=x.a,s=sg(a),n='@'+hd(a),h=a.hl||[],l=h[h.length-1];
+if(s=='d'||s=='v')o.push(['y',n+' masih '+SG[s].toLowerCase(),'Selesaikan verifikasi, lalu ubah tahapnya.',a.id]);
+else if(on(a)&&ds(a)>=99)o.push(['y',n+' belum pernah dicatat posting','Catat posting pertama atau cek tahapnya.',a.id]);
+else if(on(a)&&ds(a)>=3)o.push(['r',n+' diam '+ds(a)+' hari','Jadwalkan posting. Akun lama diam bisa kehilangan jangkauan.',a.id]);
+if(l&&!(+l.v>0)&&Date.now()-l.t>2*DAY)o.push(['y',n+': hasil 48 jam belum diisi','Isi view, pesanan, dan komisi supaya pemenang terdeteksi.',a.id]);
+if(s=='g'&&+a.sy>0){if(+a.fol>=+a.sy)o.push(['g',n+' sudah lewat syarat afiliasi','Aktifkan afiliasi, lalu ubah tahap ke Afiliasi aktif.',a.id]);else if(+a.fol>=.9*a.sy)o.push(['g',n+' hampir syarat afiliasi',fm(a.fol)+' / '+fm(a.sy),a.id])}});
+if(L.length<k.ta)o.push(['y','Slot akun '+L.length+' / '+k.ta,'Tambah akun di Mitra sampai target tercapai.','']);
+var r={r:0,y:1,g:2};return o.sort(function(x,y){return r[x[0]]-r[y[0]]})}
+function wins(){var o=[];all().forEach(function(x){(x.a.hl||[]).forEach(function(h){if(+h.v>0||+h.o>0||+h.c>0)o.push({u:hd(x.a),h:h})})});o.sort(function(p,r){return (+r.h.c||0)-(+p.h.c||0)||(+r.h.o||0)-(+p.h.o||0)||(+r.h.v||0)-(+p.h.v||0)});return o.slice(0,3)}
+function row(x,done){var a=x.a;return '<div class="zk-r"><div><b>@'+E(hd(a))+'</b> <span class="zk-b">'+E(SG[sg(a)])+'</span><small>'+E(x.m.nm)+' · '+E(a.pl||'')+' · '+E(ago(a))+'</small></div>'+(done?'<span class="zk-b">✓ selesai</span><button class="g" data-zk="undo" data-id="'+E(a.id)+'">Batal</button>':'<button data-zk="post" data-id="'+E(a.id)+'">Sudah posting</button>')+'</div>'}
+function num(l,f,v,id){return '<div><label>'+l+'<input type="number" inputmode="numeric" min="0" data-zkf="'+f+'" data-id="'+E(id)+'" value="'+(v||'')+'"></label></div>'}
+function detail(x){var a=x.a,h=a.hl||[],l=h[h.length-1]||{};return '<div class="zk-f"><div class="w"><label>Tahap<select data-zkf="sg" data-id="'+E(a.id)+'">'+Object.keys(SG).map(function(k){return '<option value="'+k+'"'+(sg(a)==k?' selected':'')+'>'+SG[k]+'</option>'}).join('')+'</select></label></div>'+num('Follower sekarang','fol',a.fol,a.id)+num('Syarat afiliasi','sy',a.sy,a.id)+'<p class="hint w">Hasil posting terakhir (isi setelah 48 jam)</p><div class="w"><label>Produk<input type="text" data-zkf="p" data-id="'+E(a.id)+'" value="'+E(l.p||'')+'" placeholder="nama produk"></label></div>'+num('View','v',l.v,a.id)+num('Pesanan','o',l.o,a.id)+num('Komisi (angka)','c',l.c,a.id)+'</div>'}
+function draw(){var k=reset(),L=all(),h='';
+if(!L.length){pg.innerHTML='<div class="card"><h2>Belum ada akun</h2><p class="hint">Tambahkan mitra dan akunnya di menu Mitra. Setelah itu akun muncul di sini lengkap dengan slot harian.</p><button data-go="f">Buka Mitra</button></div>';return}
+var sl=slots(),al=alerts();
+h+='<div class="zk-s"><div><b>'+L.length+'<small> / '+k.ta+'</small></b><span>Akun</span></div><div><b>'+sl.dn.length+'<small> / '+k.tk+'</small></b><span>Posting hari ini</span></div><div><b>'+al.length+'</b><span>Perlu tindakan</span></div></div>';
+h+='<div class="card"><h2>Slot hari ini</h2><p class="hint">'+k.tk+' video per hari dibagi ke akun yang paling butuh: tahap jualan dan grinding dulu, lalu yang paling lama diam. Akun Dibuat, Verifikasi, dan Terbatas tidak dapat slot.</p>'+((sl.dn.length+sl.pk.length)?sl.dn.map(function(x){return row(x,1)}).join('')+sl.pk.map(function(x){return row(x,0)}).join(''):'<p class="hint">Belum ada akun aktif. Atur tahap akun di bawah.</p>')+'</div>';
+var gp={};sl.pk.forEach(function(x){(gp[x.m.id]=gp[x.m.id]||{m:x.m,a:[]}).a.push(x.a)});var gk=Object.keys(gp);
+if(gk.length)h+='<div class="card"><h2>Tugas mitra</h2><p class="hint">Salin pesan tugas hari ini lalu kirim ke mitra lewat WhatsApp.</p>'+gk.map(function(i){var g=gp[i];return '<div class="zk-r"><div><b>'+E(g.m.nm)+'</b><small>'+g.a.length+' akun: '+g.a.map(function(a){return '@'+E(hd(a))}).join(', ')+'</small></div><button class="g" data-zk="copy" data-id="'+E(i)+'">Salin tugas</button></div>'}).join('')+'</div>';
+h+='<div class="card"><h2>Perlu tindakan</h2>'+(al.length?al.map(function(a){return '<button class="zk-al '+a[0]+'" data-zk="open" data-id="'+E(a[3])+'">'+E(a[1])+'<span>'+E(a[2])+'</span></button>'}).join(''):'<p class="hint">Semua aman.</p>')+'</div>';
+h+='<div class="card"><h2>Semua akun ('+L.length+')</h2>'+L.map(function(x){var a=x.a,o=V.o==a.id;return '<button class="zk-h" data-zk="tog" data-id="'+E(a.id)+'"><span><b>@'+E(hd(a))+'</b> <span class="zk-b">'+E(SG[sg(a)])+'</span><small>'+E(x.m.nm)+' · '+E(a.pl||'')+(a.fol?' · '+fm(a.fol)+' pengikut':'')+' · '+E(ago(a))+'</small></span><span>'+(o?'−':'+')+'</span></button>'+(o?detail(x):'')}).join('')+'</div>';
+var w=wins();if(w.length)h+='<div class="card"><h2>Pemenang sementara</h2><p class="hint">Urut komisi, lalu pesanan, lalu view. Ini bahan untuk menyebar formula ke akun lain.</p>'+w.map(function(z,i){return '<div class="zk-r"><span class="zk-b">'+(i+1)+'</span><div><b>@'+E(z.u)+(z.h.p?' · '+E(z.h.p):'')+'</b><small>'+fm(z.h.v)+' view · '+(+z.h.o||0)+' pesanan · komisi '+(+z.h.c||0)+'</small></div></div>'}).join('')+'</div>';
+h+='<div class="card"><h2>Pengaturan</h2><div class="zk-f">'+num('Target video per hari','tk',k.tk,'')+num('Target jumlah akun','ta',k.ta,'')+'</div><div class="row" style="gap:8px;margin-top:10px"><button class="g" data-zk="json">Salin data (JSON)</button><button class="g" data-go="f">Tambah akun di Mitra</button></div><p class="hint">Data ikut cadangan "Data mitra". Jangan simpan password akun di sini.</p></div>';
+pg.innerHTML=h}
+function copy(t,m){var ok=function(){T(m||'Tersalin','ok')},fb=function(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){T('Gagal menyalin','warn')}x.remove()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+function task(m,as){var id=m.neg=='Indonesia';return (id?'Halo ':'Salam ')+m.nm+', '+(id?'tugas hari ini:':'tugasan hari ini:')+'\n'+as.map(function(a,i){return (i+1)+'. @'+hd(a)+' — '+(id?'upload 1 video':'upload 1 video')}).join('\n')+'\n\n'+(id?'Ingat: nyalakan label "Konten dibuat AI", pin komentar, upload dari HP dan jaringan negara akun. Setelah 48 jam kabari view dan pesanan.':'Ingat: hidupkan label "Konten dibuat AI", pin komen, upload guna HP dan rangkaian Malaysia. Lepas 48 jam bagitahu view dan pesanan.')}
+var pg=document.createElement('div');pg.className='tab';pg.id='tk';var mn=q('main');if(mn)mn.appendChild(pg);
+pg.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-zk]');if(!b)return;var z=b.dataset.zk,id=b.dataset.id,x=find(id),k=reset();
+if(z=='tog'){V.o=V.o==id?'':id;draw();return}
+if(z=='open'){V.o=id;draw();return}
+if(z=='post'&&x){var a=x.a;a.lp=Date.now();k.dn[a.id]=1;(a.hl=a.hl||[]).push({t:a.lp});a.hl=a.hl.slice(-60);save();draw();T('Posting @'+hd(a)+' dicatat','ok');return}
+if(z=='undo'&&x){var a=x.a;delete k.dn[a.id];if(a.hl&&a.hl.length&&a.hl[a.hl.length-1].t==a.lp&&!(+a.hl[a.hl.length-1].v>0))a.hl.pop();a.lp=a.hl&&a.hl.length?a.hl[a.hl.length-1].t:0;save();draw();return}
+if(z=='copy'){var m=D().mt.filter(function(m){return m.id==id})[0];if(!m)return;var as=slots().pk.filter(function(y){return y.m.id==id}).map(function(y){return y.a});copy(task(m,as),'Tugas '+m.nm+' tersalin');return}
+if(z=='json'){var s=slots();copy(JSON.stringify({v:1,tanggal:today(),target:{video_per_hari:k.tk,akun:k.ta},slot_hari_ini:s.pk.map(function(y){return y.a.id}),akun:all().map(function(y){var a=y.a;return {id:a.id,mitra:y.m.nm,platform:a.pl,username:hd(a),tahap:sg(a),pengikut:+a.fol||0,syarat_afiliasi:+a.sy||0,posting_terakhir:a.lp?new Date(a.lp).toISOString():null,hasil:a.hl||[]}})},null,1),'Data JSON tersalin');return}
+});
+pg.addEventListener('change',function(e){var t=e.target,f=t.dataset&&t.dataset.zkf;if(!f)return;var k=reset(),n=Math.max(0,parseInt(t.value,10)||0);
+if(f=='tk'||f=='ta'){k[f]=Math.max(1,n);save();draw();return}
+var x=find(t.dataset.id);if(!x)return;var a=x.a;
+if(f=='sg')a.sg=t.value;else if(f=='fol'||f=='sy')a[f]=n;
+else{a.hl=a.hl||[];if(!a.hl.length)a.hl.push({t:a.lp||Date.now()});a.hl[a.hl.length-1][f]=f=='p'?t.value.trim():n}
+save();draw()});
+var og=go;go=function(n){var r=og.apply(this,arguments);try{var o=String(n)=='k';pg.className='tab'+(o?' on':'');if(o)draw()}catch(e){}return r};
+})();
+</script>
+
